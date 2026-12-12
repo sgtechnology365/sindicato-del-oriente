@@ -136,6 +136,7 @@ function abrirUbicacion(nombreOficina, lat, lng) {
     const titulo = document.getElementById('modalTitulo');
     const iframe = document.getElementById('mapIframe');
     const btnRuta = document.getElementById('btnRuta');
+    const coordsLabel = document.getElementById('modalCoords');
 
     if (!modal || !titulo || !iframe || !btnRuta) return;
 
@@ -153,6 +154,9 @@ function abrirUbicacion(nombreOficina, lat, lng) {
     const coordsStr = `${latClean},${lngClean}`;
 
     titulo.innerText = nombreOficina;
+    if (coordsLabel) {
+        coordsLabel.innerText = `GPS: ${latClean}, ${lngClean}`;
+    }
     iframe.src = `https://maps.google.com/maps?q=${encodeURIComponent(coordsStr)}&t=&z=16&ie=UTF-8&iwloc=&output=embed`;
     btnRuta.href = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(coordsStr)}`;
 

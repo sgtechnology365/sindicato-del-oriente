@@ -215,14 +215,31 @@
 <div id="mapModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitulo">
     <div class="modal-content">
         <div class="modal-header">
-            <h3 id="modalTitulo">Ubicaci&oacute;n</h3>
+            <div class="modal-title-wrap">
+                <span class="modal-eyebrow">Ubicaci&oacute;n de Parada</span>
+                <h3 id="modalTitulo">Ubicaci&oacute;n</h3>
+            </div>
             <div class="modal-actions">
-                <a id="btnRuta" href="" target="_blank" rel="noopener noreferrer" class="btn-ruta-externa">&#128663; C&oacute;mo Llegar</a>
-                <button class="btn-cerrar" onclick="cerrarModal()" aria-label="Cerrar ventana">&times;</button>
+                <a id="btnRuta" href="" target="_blank" rel="noopener noreferrer" class="btn-ruta-externa">
+                    <svg class="icon-ruta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polygon points="3 11 22 2 13 21 11 13 3 11"></polygon>
+                    </svg>
+                    <span>C&oacute;mo Llegar</span>
+                </a>
+                <button class="btn-cerrar" onclick="cerrarModal()" aria-label="Cerrar ventana" title="Cerrar">
+                    <svg class="icon-cerrar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
             </div>
         </div>
         <div class="modal-body">
             <iframe id="mapIframe" src="" title="Mapa de ubicaci&oacute;n"></iframe>
+        </div>
+        <div class="modal-footer">
+            <span class="modal-coords" id="modalCoords">Coordenadas listas para navegar</span>
+            <button type="button" class="btn-modal-secundario" onclick="cerrarModal()">Listo</button>
         </div>
     </div>
 </div>

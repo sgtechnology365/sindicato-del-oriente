@@ -246,7 +246,6 @@ body {
 }
 
 /* --- ACCIONES Y BOTONES DE LAS OFICINAS --- */
-/* Botón izquierdo compacto (Mapa) | Botón central amplio (WhatsApp + Número grande) | Botón derecho compacto (Compartir) */
 .acciones-oficina {
     display: grid;
     grid-template-columns: 52px 1fr 52px;
@@ -275,7 +274,6 @@ body {
     filter: brightness(0.92);
 }
 
-/* Botones laterales compactos (solo ícono) */
 .btn-icon-only {
     padding: 0;
 }
@@ -285,14 +283,12 @@ body {
     height: 23px;
 }
 
-/* Botón Ver Mapa: Azul Cian */
 .btn-maps {
     background: linear-gradient(135deg, #0284c7, #0369a1);
     color: #ffffff;
     box-shadow: 0 4px 10px rgba(2, 132, 199, 0.25);
 }
 
-/* Botón Central WhatsApp + Número: Amplio y de alta visibilidad */
 .btn-llamar {
     background: linear-gradient(135deg, #22c55e, #16a34a);
     color: #ffffff;
@@ -317,7 +313,6 @@ body {
     text-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
 }
 
-/* Botón Compartir Agencia: Ámbar Cobrizo */
 .btn-compartir {
     background: linear-gradient(135deg, #f59e0b, #d97706);
     color: #ffffff;
@@ -371,42 +366,52 @@ body {
     border: 0;
 }
 
-/* --- MODAL EMERGENTE --- */
+/* --- MODAL EMERGENTE MODERNIZADO --- */
 .modal {
-    display: none; 
-    position: fixed; 
-    z-index: 9999; 
+    display: none;
+    position: fixed;
+    z-index: 9999;
     left: 0;
     top: 0;
-    width: 100%; 
-    height: 100%; 
+    width: 100%;
+    height: 100%;
     background-color: rgba(9, 19, 38, 0.72);
-    backdrop-filter: blur(5px);
+    backdrop-filter: blur(6px);
     align-items: center;
     justify-content: center;
     padding: 12px;
+    opacity: 0;
+    transition: opacity 0.2s ease;
 }
 
 .modal.activo {
     display: flex !important;
+    opacity: 1;
 }
 
 .modal-content {
     background-color: #ffffff;
     width: 100%;
-    max-width: 440px;
+    max-width: 460px;
     height: 86vh;
-    border-radius: 18px;
+    border-radius: 20px;
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+    box-shadow: 0 22px 45px rgba(9, 19, 38, 0.38);
+    border: 1px solid rgba(203, 213, 225, 0.9);
+    transform: translateY(10px) scale(0.98);
+    transition: transform 0.22s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.modal.activo .modal-content {
+    transform: translateY(0) scale(1);
 }
 
 .modal-header {
-    background: linear-gradient(135deg, #0f172a, #1e3c72);
-    color: white;
-    padding: 12px 15px;
+    background: linear-gradient(135deg, #091326 0%, #173466 65%, #1d4ed8 100%);
+    color: #ffffff;
+    padding: 12px 14px;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -414,9 +419,25 @@ body {
     border-bottom: 3px solid #38bdf8;
 }
 
+.modal-title-wrap {
+    min-width: 0;
+    flex: 1;
+}
+
+.modal-eyebrow {
+    display: block;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+    color: #bae6fd;
+    margin-bottom: 2px;
+}
+
 .modal-header h3 {
     font-size: 15px;
-    font-weight: 700;
+    font-weight: 800;
+    letter-spacing: 0.2px;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -430,41 +451,114 @@ body {
 }
 
 .btn-ruta-externa {
-    background-color: #0284c7;
-    color: white;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: linear-gradient(135deg, #0284c7, #0369a1);
+    color: #ffffff;
     text-decoration: none;
-    border-radius: 10px;
+    border-radius: 11px;
     font-weight: 700;
-    padding: 8px 14px;
+    padding: 8px 13px;
     font-size: 13px;
-    box-shadow: 0 2px 6px rgba(2, 132, 199, 0.3);
+    box-shadow: 0 4px 10px rgba(2, 132, 199, 0.32);
+    transition: transform 0.12s ease, filter 0.2s ease;
+}
+
+.btn-ruta-externa:hover {
+    filter: brightness(1.06);
+}
+
+.btn-ruta-externa:active {
+    transform: scale(0.96);
+}
+
+.icon-ruta {
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
 }
 
 .btn-cerrar {
     background: rgba(255, 255, 255, 0.14);
-    border: none;
-    color: white;
-    width: 34px;
-    height: 34px;
-    border-radius: 10px;
-    font-size: 22px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+    width: 36px;
+    height: 36px;
+    border-radius: 11px;
     cursor: pointer;
-    line-height: 1;
     display: flex;
     align-items: center;
     justify-content: center;
+    transition: background 0.15s ease, transform 0.12s ease;
+}
+
+.btn-cerrar:hover {
+    background: rgba(255, 255, 255, 0.24);
+}
+
+.btn-cerrar:active {
+    transform: scale(0.94);
+}
+
+.icon-cerrar {
+    width: 18px;
+    height: 18px;
 }
 
 .modal-body {
     flex-grow: 1;
     width: 100%;
     height: 100%;
+    background: #e2e8f0;
 }
 
 .modal-body iframe {
     width: 100%;
     height: 100%;
     border: none;
+    display: block;
+}
+
+.modal-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 14px;
+    background: #f8fafc;
+    border-top: 1px solid #cbd5e1;
+}
+
+.modal-coords {
+    font-size: 12px;
+    font-weight: 600;
+    color: #475569;
+    font-variant-numeric: tabular-nums;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.btn-modal-secundario {
+    background: #e2e8f0;
+    color: #0f172a;
+    border: none;
+    border-radius: 10px;
+    padding: 7px 14px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background 0.15s ease, transform 0.12s ease;
+}
+
+.btn-modal-secundario:hover {
+    background: #cbd5e1;
+}
+
+.btn-modal-secundario:active {
+    transform: scale(0.96);
 }
 
 .footer-text {
@@ -476,7 +570,6 @@ body {
     padding: 0 15px;
 }
 
-/* Ajuste fino para pantallas muy estrechas (<= 350px) */
 @media (max-width: 350px) {
     .acciones-oficina {
         grid-template-columns: 46px 1fr 46px;
@@ -491,5 +584,10 @@ body {
     .icon-wa {
         width: 20px;
         height: 20px;
+    }
+
+    .btn-ruta-externa {
+        padding: 8px 10px;
+        font-size: 12px;
     }
 }
