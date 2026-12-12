@@ -6,10 +6,11 @@
 }
 
 body {
-    background-color: #e2e8f0;
-    color: #1a2a3a;
+    background: linear-gradient(180deg, #dbeafe 0%, #e2e8f0 35%, #cbd5e1 100%);
+    color: #0f172a;
     line-height: 1.4;
-    padding: 10px 5px;
+    padding: 12px 8px 24px 8px;
+    min-height: 100vh;
 }
 
 .container {
@@ -17,32 +18,49 @@ body {
     max-width: 480px;
     margin: 0 auto;
     background: #ffffff;
-    border-radius: 16px;
-    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    border-radius: 20px;
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.12);
     overflow: hidden;
-    padding-bottom: 20px;
-    border: 1px solid #cbd5e1;
+    padding-bottom: 22px;
+    border: 1px solid rgba(203, 213, 225, 0.9);
 }
 
-/* --- CABECERA ULTRA COMPACTA --- */
+/* --- CABECERA MODERNA --- */
 .header {
-    background: linear-gradient(135deg, #0f172a, #1e3c72);
+    background: linear-gradient(135deg, #091326 0%, #173466 60%, #1d4ed8 100%);
     color: #ffffff;
     text-align: center;
-    padding: 12px 15px;
+    padding: 16px 16px 14px 16px;
     border-bottom: 3px solid #38bdf8;
+    position: relative;
+}
+
+.header-badge {
+    display: inline-block;
+    background: rgba(56, 189, 248, 0.18);
+    color: #bae6fd;
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    padding: 2px 10px;
+    border-radius: 999px;
+    margin-bottom: 6px;
 }
 
 .header h1 {
-    font-size: 18px;
-    font-weight: 700;
-    letter-spacing: 0.3px;
-    margin-bottom: 2px;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.2px;
+    margin-bottom: 3px;
+    line-height: 1.2;
 }
 
 .header p {
-    font-size: 11px;
-    color: #cbd5e1;
+    font-size: 13px;
+    color: #e2e8f0;
+    font-weight: 500;
 }
 
 /* --- CARRUSEL CON PROPORCIÓN FIJA Y ANTI-DISTORSIÓN --- */
@@ -57,7 +75,7 @@ body {
 
 .carrusel-slides {
     display: flex;
-    transition: transform 0.4s ease-in-out;
+    transition: transform 0.45s cubic-bezier(0.25, 0.8, 0.25, 1);
     width: 100%;
     height: 100%;
 }
@@ -81,36 +99,42 @@ body {
     bottom: 0;
     left: 0;
     right: 0;
-    background: linear-gradient(transparent, rgba(15, 23, 42, 0.9));
+    background: linear-gradient(transparent, rgba(9, 19, 38, 0.94));
     color: #ffffff;
-    padding: 16px 12px 12px 12px;
-    font-size: 16px;
+    padding: 20px 14px 16px 14px;
+    font-size: 15px;
     font-weight: 700;
     text-align: center;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
 }
 
 .carrusel-puntos {
     display: flex;
     justify-content: center;
-    gap: 5px;
+    gap: 6px;
     position: absolute;
-    bottom: 6px;
+    top: 10px;
     right: 12px;
+    background: rgba(15, 23, 42, 0.55);
+    backdrop-filter: blur(4px);
+    padding: 5px 8px;
+    border-radius: 999px;
     z-index: 5;
 }
 
 .punto {
-    width: 6px;
-    height: 6px;
+    width: 7px;
+    height: 7px;
     border-radius: 50%;
-    background: rgba(255,255,255,0.4);
+    background: rgba(255, 255, 255, 0.45);
     cursor: pointer;
+    transition: all 0.25s ease;
 }
 
 .punto.activo {
     background: #ffffff;
-    width: 14px;
-    border-radius: 3px;
+    width: 16px;
+    border-radius: 4px;
 }
 
 .loading-carrusel {
@@ -119,170 +143,221 @@ body {
     justify-content: center;
     height: 100%;
     color: #94a3b8;
-    font-size: 12px;
+    font-size: 13px;
 }
 
 /* --- SECCIÓN PRINCIPAL --- */
 .seccion-principal {
-    padding: 12px 12px 5px 12px;
+    padding: 14px 14px 4px 14px;
 }
 
-.btn-principal {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    background: #25D366;
-    color: white;
-    text-decoration: none;
-    padding: 10px;
-    border-radius: 10px;
-    font-weight: bold;
-    font-size: 14px;
-    text-align: center;
-    box-shadow: 0 3px 8px rgba(37, 211, 102, 0.3);
-    margin-bottom: 8px;
-}
-
-/* --- BOTÓN COMPARTIR GENERAL (DEBAJO DEL CARRUSEL) --- */
 .btn-compartir-general {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
+    gap: 10px;
     width: 100%;
-    background: linear-gradient(135deg, #1e3c72, #0284c7); /* Degradado metálico profundo */
+    background: linear-gradient(135deg, #1e3a8a 0%, #0284c7 100%);
     color: #ffffff;
     text-decoration: none;
-    padding: 12px;
-    border-radius: 12px; /* Esquinas más suaves y modernas */
+    padding: 13px 16px;
+    border-radius: 14px;
     font-weight: 700;
-    font-size: 14px; /* Más grande y legible */
+    font-size: 15px;
+    letter-spacing: 0.2px;
     border: none;
     cursor: pointer;
-    box-shadow: 0 4px 10px rgba(2, 132, 199, 0.2);
-    transition: background 0.2s ease, transform 0.1s ease;
+    box-shadow: 0 6px 14px rgba(2, 132, 199, 0.25);
+    transition: transform 0.12s ease, box-shadow 0.2s ease, filter 0.2s ease;
 }
+
+.btn-compartir-general:hover {
+    filter: brightness(1.05);
+}
+
 .btn-compartir-general:active {
     transform: scale(0.98);
-    background: linear-gradient(135deg, #0f172a, #1e3c72);
+    box-shadow: 0 3px 8px rgba(2, 132, 199, 0.2);
+}
+
+.icon-btn {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
 }
 
 /* --- SECCIÓN DE OFICINAS / AGENCIAS --- */
 .grupo-oficinas {
-    padding: 0 12px;
-    margin-top: 16px;
+    padding: 0 14px;
+    margin-top: 18px;
 }
 
 .titulo-grupo {
     font-size: 12px;
     text-transform: uppercase;
-    color: #64748b;
+    color: #475569;
     letter-spacing: 1px;
-    margin-bottom: 8px;
-    font-weight: 700;
-    border-left: 3px solid #1e3c72;
-    padding-left: 6px;
+    margin-bottom: 10px;
+    font-weight: 800;
+    border-left: 4px solid #0284c7;
+    padding-left: 8px;
 }
 
 .card-oficina {
     background: #f8fafc;
     border: 1px solid #cbd5e1;
-    border-radius: 12px; /* Unificado con el resto del diseño */
-    padding: 12px;
+    border-radius: 16px;
+    padding: 13px 14px;
+    margin-bottom: 12px;
+    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card-oficina:hover {
+    border-color: #94a3b8;
+    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.07);
+}
+
+.card-header-oficina {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
     margin-bottom: 10px;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.02);
 }
 
 .card-nombre {
-    font-size: 15px;
-    font-weight: 700;
+    font-size: 16px;
+    font-weight: 800;
     color: #0f172a;
-    margin-bottom: 8px;
+    letter-spacing: 0.2px;
+}
+
+.card-tag {
+    font-size: 11px;
+    font-weight: 700;
+    color: #475569;
+    background: #e2e8f0;
+    padding: 2px 8px;
+    border-radius: 999px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    flex-shrink: 0;
 }
 
 /* --- ACCIONES Y BOTONES DE LAS OFICINAS --- */
+/* Botón izquierdo compacto (Mapa) | Botón central amplio (WhatsApp + Número grande) | Botón derecho compacto (Compartir) */
 .acciones-oficina {
     display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    gap: 8px; /* Más espacio entre botones para evitar toques falsos */
+    grid-template-columns: 52px 1fr 52px;
+    gap: 10px;
+    align-items: stretch;
 }
 
 .btn-accion {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 6px;
     text-decoration: none;
-    padding: 10px 4px; /* Mayor área táctil vertical */
-    border-radius: 10px; /* Bordes redondeados espectaculares */
-    font-size: 13px; /* ¡TEXTO MÁS GRANDE! */
-    font-weight: 700; /* ¡TEXTO EN NEGRILLA! */
-    text-align: center;
+    min-height: 50px;
+    border-radius: 13px;
     border: none;
     cursor: pointer;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    transition: transform 0.1s ease, filter 0.2s ease;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    transition: transform 0.12s ease, filter 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-accion:hover {
+    filter: brightness(1.05);
 }
 
 .btn-accion:active {
-    transform: scale(0.95); /* Efecto de hundimiento profesional al pulsar */
-    filter: brightness(0.9);
+    transform: scale(0.96);
+    filter: brightness(0.92);
 }
 
-/* Botón Ver Mapa: Azul Cian Eléctrico */
+/* Botones laterales compactos (solo ícono) */
+.btn-icon-only {
+    padding: 0;
+}
+
+.icon-solo {
+    width: 23px;
+    height: 23px;
+}
+
+/* Botón Ver Mapa: Azul Cian */
 .btn-maps {
-    background-color: #0284c7;
+    background: linear-gradient(135deg, #0284c7, #0369a1);
     color: #ffffff;
-    box-shadow: 0 2px 6px rgba(2, 132, 199, 0.2);
+    box-shadow: 0 4px 10px rgba(2, 132, 199, 0.25);
 }
 
-/* Botón Llamar/WhatsApp: Verde Tradicional Vibrante */
+/* Botón Central WhatsApp + Número: Amplio y de alta visibilidad */
 .btn-llamar {
-    background-color: #25D366;
+    background: linear-gradient(135deg, #22c55e, #16a34a);
     color: #ffffff;
-    box-shadow: 0 2px 6px rgba(37, 211, 102, 0.2);
-}
-
-
-/* Botón Compartir Agencia: Oro / Ámbar Cobrizo Metálico */
-.btn-compartir {
-    background-color: #d97706; /* Tono ámbar/oro de alta visibilidad */
-    color: #ffffff;
-    box-shadow: 0 2px 6px rgba(217, 119, 6, 0.2);
+    gap: 10px;
+    padding: 10px 14px;
+    box-shadow: 0 5px 14px rgba(22, 163, 74, 0.28);
 }
 
 .icon-wa {
-    width: 13px;
-    height: 13px;
+    width: 24px;
+    height: 24px;
     fill: currentColor;
     flex-shrink: 0;
 }
 
+.telefono-numero {
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+}
+
+/* Botón Compartir Agencia: Ámbar Cobrizo */
+.btn-compartir {
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    color: #ffffff;
+    box-shadow: 0 4px 10px rgba(217, 119, 6, 0.25);
+}
+
+/* --- MAPA GENERAL --- */
 .card-mapa-general {
     background: #f8fafc;
-    border: 1px solid #e2e8f0;
-    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 16px;
     overflow: hidden;
-    margin-top: 8px;
+    margin-top: 14px;
+    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
 }
 
 .mapa-header {
-    padding: 8px 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
     background: #e2e8f0;
-    font-weight: bold;
+    font-weight: 800;
     color: #1e293b;
     font-size: 12px;
     text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.icon-header-map {
+    width: 16px;
+    height: 16px;
+    color: #0284c7;
+    flex-shrink: 0;
 }
 
 .mapa-wrapper {
     position: relative;
     width: 100%;
-    padding-bottom: 85%;
+    padding-bottom: 92%;
     height: 0;
     overflow: hidden;
 }
@@ -296,7 +371,7 @@ body {
     border: 0;
 }
 
-/* MODAL EMERGENTE */
+/* --- MODAL EMERGENTE --- */
 .modal {
     display: none; 
     position: fixed; 
@@ -305,11 +380,11 @@ body {
     top: 0;
     width: 100%; 
     height: 100%; 
-    background-color: rgba(0, 0, 0, 0.65);
+    background-color: rgba(9, 19, 38, 0.72);
     backdrop-filter: blur(5px);
     align-items: center;
     justify-content: center;
-    padding: 10px;
+    padding: 12px;
 }
 
 .modal.activo {
@@ -320,53 +395,64 @@ body {
     background-color: #ffffff;
     width: 100%;
     max-width: 440px;
-    height: 88vh;
-    border-radius: 16px;
+    height: 86vh;
+    border-radius: 18px;
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
 }
 
 .modal-header {
-    background: #1e3c72;
+    background: linear-gradient(135deg, #0f172a, #1e3c72);
     color: white;
     padding: 12px 15px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    border-bottom: 2px solid #38bdf8;
+    gap: 10px;
+    border-bottom: 3px solid #38bdf8;
 }
 
 .modal-header h3 {
-    font-size: 14px;
-    font-weight: 600;
-    max-width: 60%;
+    font-size: 15px;
+    font-weight: 700;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+}
+
+.modal-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
 }
 
 .btn-ruta-externa {
     background-color: #0284c7;
     color: white;
     text-decoration: none;
-    padding: 6px 10px;
-    border-radius: 8px;      /* Bordes ligeramente más redondeados */
-    font-weight: bold;
-     /* CAMBIOS APLICADOS: */
-    padding: 8px 14px;       /* Aumentado el espacio interno (arriba/abajo e izquierda/derecha) */
-    font-size: 13px;         /* Aumentado el tamaño del texto de 11px a 13px */
+    border-radius: 10px;
+    font-weight: 700;
+    padding: 8px 14px;
+    font-size: 13px;
+    box-shadow: 0 2px 6px rgba(2, 132, 199, 0.3);
 }
 
 .btn-cerrar {
-    background: none;
+    background: rgba(255, 255, 255, 0.14);
     border: none;
     color: white;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
     font-size: 22px;
     cursor: pointer;
     line-height: 1;
-    margin-left: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .modal-body {
@@ -383,8 +469,27 @@ body {
 
 .footer-text {
     text-align: center;
-    font-size: 11px;
+    font-size: 12px;
     color: #64748b;
-    margin-top: 15px;
+    font-weight: 500;
+    margin-top: 18px;
     padding: 0 15px;
+}
+
+/* Ajuste fino para pantallas muy estrechas (<= 350px) */
+@media (max-width: 350px) {
+    .acciones-oficina {
+        grid-template-columns: 46px 1fr 46px;
+        gap: 7px;
+    }
+
+    .telefono-numero {
+        font-size: 18px;
+        letter-spacing: 0.4px;
+    }
+
+    .icon-wa {
+        width: 20px;
+        height: 20px;
+    }
 }

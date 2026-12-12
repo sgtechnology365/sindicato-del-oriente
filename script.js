@@ -6,6 +6,12 @@ let indexActual = 0;
 let totalSlides = 0;
 let intervaloCarrusel = null;
 
+function escaparHTML(texto) {
+    const div = document.createElement('div');
+    div.textContent = texto;
+    return div.innerHTML;
+}
+
 async function cargarSlidesDesdeSheets() {
     const loading = document.getElementById('loadingCarrusel');
     const containerSlides = document.getElementById('carruselSlides');
@@ -38,14 +44,16 @@ async function cargarSlidesDesdeSheets() {
         let contadorValid = 0;
 
         rows.forEach((row) => {
-            let imgUrl = row.c && row.c[0] && row.c[0].v ? String(row.c[0].v).trim() : '';
+            const imgUrl = row.c && row.c[0] && row.c[0].v ? String(row.c[0].v).trim() : '';
             const caption = row.c && row.c[1] && row.c[1].v ? String(row.c[1].v).trim() : '';
 
             if (imgUrl.startsWith('http://') || imgUrl.startsWith('https://')) {
+                const imgSegura = escaparHTML(imgUrl);
+                const captionSeguro = escaparHTML(caption);
                 slidesHTML += `
                     <div class="slide">
-                        <img src="${imgUrl}" alt="Aviso Sindicato" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=800&q=80';">
-                        ${caption ? `<div class="slide-caption">${caption}</div>` : ''}
+                        <img src="${imgSegura}" alt="Aviso Sindicato" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=800&q=80';">
+                        ${captionSeguro ? `<div class="slide-caption">${captionSeguro}</div>` : ''}
                     </div>`;
                 puntosHTML += `<span class="punto ${contadorValid === 0 ? 'activo' : ''}" onclick="irASlide(${contadorValid})"></span>`;
                 contadorValid++;
@@ -74,11 +82,11 @@ function usarRespaldoPorDefecto(loading, containerSlides, containerPuntos) {
         containerSlides.innerHTML = `
             <div class="slide">
                 <img src="https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=800&q=80" alt="Flota de buses">
-                <div class="slide-caption">&#128227; Salidas continuas todos los dias del ano</div>
+                <div class="slide-caption">&#128227; Salidas continuas todos los d&iacute;as del a&ntilde;o</div>
             </div>
             <div class="slide">
                 <img src="https://images.unsplash.com/photo-1570125909232-eb263c188f7e?auto=format&fit=crop&w=800&q=80" alt="Terminal de buses">
-                <div class="slide-caption">&#127970; Atencion personalizada en todas nuestras paradas</div>
+                <div class="slide-caption">&#127970; Atenci&oacute;n personalizada en todas nuestras paradas</div>
             </div>`;
     }
     if (containerPuntos) {
@@ -122,7 +130,7 @@ function reiniciarIntervalo() {
 
 window.addEventListener('DOMContentLoaded', cargarSlidesDesdeSheets);
 
-/* --- LOGICA CORREGIDA DEL MODAL DEL MAPA --- */
+/* --- LOGICA DEL MODAL DEL MAPA --- */
 function abrirUbicacion(nombreOficina, lat, lng) {
     const modal = document.getElementById('mapModal');
     const titulo = document.getElementById('modalTitulo');
@@ -158,22 +166,28 @@ function cerrarModal() {
     if (iframe) iframe.src = ''; 
 }
 
-window.onclick = function(event) {
+window.addEventListener('click', function(event) {
     const modal = document.getElementById('mapModal');
     if (event.target === modal) {
         cerrarModal();
     }
-};
+});
+
+window.addEventListener('keydown', function(event) {
+    if (event.key === 'Escape') {
+        cerrarModal();
+    }
+});
 
 /* --- COMPARTIR --- */
 function compartirWeb() {
     const urlActual = window.location.href;
-    const texto = "*Sindicato de Transporte del Oriente*\nAqui tienes nuestra Tarjeta Digital con todas nuestras ubicaciones de Google Maps y numeros de WhatsApp oficiales:\n\n" + urlActual;
-    window.open(`https://wa.me/?text=${encodeURIComponent(texto)}`, '_blank');
+    const texto = "*Sindicato de Transporte del Oriente*\nAquí tienes nuestra página con todas nuestras ubicaciones en Google Maps y números de WhatsApp oficiales:\n\n" + urlActual;
+    window.open(`https://wa.me/?text=${encodeURIComponent(texto)}`, '_blank', 'noopener,noreferrer');
 }
 
 function compartirOficina(nombre, telf, coords) {
     const linkMaps = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(coords)}`;
-    const texto = `*Sindicato de Transporte del Oriente*\n\n*${nombre}*\n WhatsApp de contacto: ${telf}\n Ubicacion en Google Maps:\n${linkMaps}`;
-    window.open(`https://wa.me/?text=${encodeURIComponent(texto)}`, '_blank');
+    const texto = `*Sindicato de Transporte del Oriente*\n\n*${nombre}*\nWhatsApp de contacto: ${telf}\nUbicación en Google Maps:\n${linkMaps}`;
+    window.open(`https://wa.me/?text=${encodeURIComponent(texto)}`, '_blank', 'noopener,noreferrer');
 }
